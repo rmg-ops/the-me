@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23e8b34b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%231c1607' font-family='sans-serif' font-weight='bold'%3ET%3C/text%3E%3C/svg%3E">
+<title>The.Me — Unique live personal soundtrack making You the Marquee</title>
+<style>
+  :root{
+    --bg:#101014; --panel:#191920; --panel2:#20202a; --line:#2e2e3c;
+    --text:#eceaf2; --dim:#a7a3b8; --accent:#e8b34b; --accent2:#7fc7a5;
+    --bad:#e07a7a; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.45;-webkit-text-size-adjust:100%}
+  header{padding:22px 18px 8px;max-width:880px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px;letter-spacing:.2px}
+  h1 .note{color:var(--accent)}
+  .tagline{color:var(--dim);margin:0 0 10px;font-size:15px}
+  .privacy-strip{background:#14231b;border:1px solid #274a36;color:#bfe6cf;
+    border-radius:var(--radius);padding:10px 14px;font-size:14px;max-width:880px;margin:6px auto 0}
+  main{max-width:880px;margin:0 auto;padding:12px 18px 40px;display:grid;gap:14px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  section h2{margin:0 0 4px;font-size:18px}
+  section .sub{color:var(--dim);font-size:13.5px;margin:0 0 12px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .row + .row{margin-top:10px}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+    border-radius:10px;padding:9px 14px;font-size:14.5px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);color:#1c1607;border-color:var(--accent);font-weight:600}
+  button.good{background:var(--accent2);color:#0d2018;border-color:var(--accent2);font-weight:600}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button[aria-pressed="true"]{background:var(--accent);color:#1c1607;border-color:var(--accent);font-weight:600}
+  select,input[type="range"]{accent-color:var(--accent)}
+  select{background:var(--panel2);color:var(--text);border:1px solid var(--line);
+    border-radius:8px;padding:8px;font-size:14.5px}
+  label{font-size:14px;color:var(--dim)}
+  .big-status{font-size:15px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px}
+  .big-status b{color:var(--accent)}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;
+    border:1px solid var(--line);color:var(--dim)}
+  .pill.on{color:#0d2018;background:var(--accent2);border-color:var(--accent2);font-weight:600}
+  .pill.off{color:var(--dim)}
+  .pill.na{color:var(--bad);border-color:#5a3434}
+  .sensor-grid{display:grid;gap:10px}
+  .sensor{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;
+    background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .sensor .name{font-weight:600;font-size:14.5px}
+  .sensor .desc{color:var(--dim);font-size:13px;margin-top:2px;max-width:520px}
+  .sensor .readout{font-size:13px;color:var(--accent2);margin-top:4px;min-height:16px}
+  .switch{position:relative;width:48px;height:27px;flex:none}
+  .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+  .switch .track{position:absolute;inset:0;background:#33333f;border-radius:999px;transition:.15s}
+  .switch .track:before{content:"";position:absolute;width:21px;height:21px;border-radius:50%;
+    background:#cfcbd9;top:3px;left:3px;transition:.15s}
+  .switch input:checked + .track{background:var(--accent2)}
+  .switch input:checked + .track:before{transform:translateX(21px);background:#0d2018}
+  .switch input:disabled + .track{opacity:.35}
+  .qcard{background:#221d10;border:1px solid #57451c;border-radius:10px;padding:13px 14px}
+  .qcard .q{font-size:15.5px;margin:0 0 10px}
+  .qcard .why{color:var(--dim);font-size:12.5px;margin-top:8px}
+  .meter{height:10px;background:#2a2a36;border-radius:99px;overflow:hidden}
+  .meter > div{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+  .kv dt{color:var(--dim)} .kv dd{margin:0}
+  .affbar{display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;font-size:13.5px;margin-top:5px}
+  .affbar .bar{height:8px;background:#2a2a36;border-radius:99px;overflow:hidden}
+  .affbar .bar > div{height:100%;background:var(--accent)}
+  .premium{border:1px dashed #57451c;background:#1d1a12}
+  .premium .feat{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #2c281a}
+  .premium .feat:last-child{border-bottom:none}
+  .badge{font-size:11.5px;font-weight:700;letter-spacing:.6px;color:#1c1607;background:var(--accent);
+    border-radius:6px;padding:2px 7px;vertical-align:2px}
+  .fineprint{color:var(--dim);font-size:12.5px}
+  footer{max-width:880px;margin:0 auto;padding:0 18px 34px;color:var(--dim);font-size:13px}
+  .hidden{display:none !important}
+  input[type="time"]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px}
+  input[type="number"]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px;width:70px}
+</style>
+</head>
+<body>
+<header>
+  <h1>The.Me<span class="note">™</span></h1>
+  <p class="tagline">Unique live personal soundtrack making <i>You</i> the Marquee.</p>
+  <div class="privacy-strip">
+    <b>Private by design.</b> Every sensor is <b>OFF</b> unless you turn it on. Everything is composed,
+    learned and stored <b>on this device only</b> — no account, no uploads, nothing leaves this page.
+    Peace of mind, privacy, and personalization: that's the product.
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ LIVE SOUNDTRACK ============ -->
+  <section id="sec-live">
+    <h2>Live soundtrack</h2>
+    <p class="sub">Continuous music composed in the moment, fitted to your situation. Leave it running under your day.</p>
+    <div class="big-status" id="liveStatus">Stopped. Pick a situation and press play.</div>
+    <div class="row" style="margin-top:12px">
+      <button id="btnLive" class="primary">▶ Start live soundtrack</button>
+      <label>Situation
+        <select id="selSituation">
+          <option value="rest">Rest</option>
+          <option value="focus" selected>Focus</option>
+          <option value="movement">Movement</option>
+          <option value="travel">Travel</option>
+          <option value="evening">Evening</option>
+        </select>
+      </label>
+      <label>Style
+        <select id="selGenre">
+          <option value="auto" selected>Auto (learned for me)</option>
+          <option value="ambient">Ambient</option>
+          <option value="cinematic">Cinematic</option>
+          <option value="lofi">Lo-Fi</option>
+          <option value="electronic">Electronic Pulse</option>
+          <option value="folk">Acoustic / Folk</option>
+          <option value="orchestral">Orchestral-Lite</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Volume <input type="range" id="rngVolume" min="0" max="100" value="80"></label>
+      <button id="btnDuck" aria-pressed="false">Soundtrack mode (duck under other media)</button>
+      <span class="fineprint">Ducking lowers <i>this app's</i> volume so it can sit underneath other audio.
+        True system-level ducking is controlled by your device, not by any web page.</span>
+    </div>
+    <div class="row">
+      <span class="fineprint">Plays through whatever your device is using — headphones, AirPods, Bluetooth, speakers. Output routing is handled by your device.</span>
+    </div>
+
+    <h3 style="margin:16px 0 4px;font-size:15.5px">Clip a moment</h3>
+    <p class="sub">While the live soundtrack plays, this device keeps a rolling buffer of the last
+      <input type="number" id="numBufferMin" min="2" max="30" value="10" style="width:58px"> minutes (on this device only).
+      Save a piece of it whenever a stretch sounds like you.</p>
+    <div class="row">
+      <label>Clip the last
+        <select id="selClipLen">
+          <option value="1">1 minute</option>
+          <option value="3" selected>3 minutes</option>
+          <option value="5">5 minutes</option>
+          <option value="10">10 minutes</option>
+        </select>
+      </label>
+      <button id="btnClip" class="good" disabled>Save clip</button>
+      <span class="fineprint" id="clipHint">Clips become available while the soundtrack is playing.</span>
+    </div>
+  </section>
+
+  <!-- ============ THEME SONG ============ -->
+  <section id="sec-theme">
+    <h2>Your weekly theme song</h2>
+    <p class="sub">A structured piece — intro, verse, chorus, outro — composed from what this device has learned about you.
+      A new one is seeded every week; rescore any time you want a different take.</p>
+    <div class="row">
+      <button id="btnCompose" class="primary">♫ Compose my theme song</button>
+      <button id="btnPlayTheme" disabled>▶ Play</button>
+      <button id="btnSaveTheme" class="good" disabled>Save as audio file</button>
+      <button id="btnRescore" disabled>↻ Rescore it</button>
+    </div>
+    <div class="row">
+      <span class="big-status" id="themeStatus" style="flex:1">No theme song yet this week. Compose one — it takes a few seconds.</span>
+    </div>
+    <p class="fineprint">Saving downloads a WAV file to this device. Saving also tells the composer you liked this one —
+      that's a learning signal, no questions asked. Rescoring is the opposite signal: "not quite me — try again."</p>
+  </section>
+
+  <!-- ============ SENSORS ============ -->
+  <section id="sec-sensors">
+    <h2>Sensors — off unless you say so</h2>
+    <p class="sub">Each sensor has its own switch and stays off until you turn it on. Readings are used on this device,
+      in this moment, to guess your situation. They are never recorded anywhere else and never sent anywhere.</p>
+    <div class="sensor-grid" id="sensorGrid"><!-- filled by JS --></div>
+    <div class="row" style="margin-top:12px">
+      <span class="big-status" id="sensorSuggest" style="flex:1">Sensors are off. Your situation is set by hand above.</span>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="chkSteer"> Let sensors steer the situation automatically (only while this page is open)</label>
+    </div>
+  </section>
+
+  <!-- ============ TRAINING ============ -->
+  <section id="sec-training">
+    <h2>Teaching your composer</h2>
+    <p class="sub">Short questions teach the composer what your days feel like. Never more than
+      <b>6 in a day</b> — and fewer as it learns you. Saving music you like teaches it too, silently.</p>
+    <dl class="kv">
+      <dt>Training stage</dt><dd id="trainStage">—</dd>
+      <dt>How well it knows you</dt>
+      <dd><div class="meter" style="max-width:340px"><div id="coherenceFill"></div></div>
+      <span class="fineprint" id="coherenceText"></span></dd>
+      <dt>Questions left today</dt><dd id="qLeft">—</dd>
+    </dl>
+    <div id="qArea" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="btnAskNow">Answer a question now</button>
+      <span class="fineprint">Questions also appear here on their own during your chosen hours.</span>
+    </div>
+    <h3 style="margin:16px 0 4px;font-size:15.5px">Question preferences</h3>
+    <div class="row">
+      <label>Only ask between <input type="time" id="prefFrom" value="08:00"> and <input type="time" id="prefTo" value="21:00"></label>
+    </div>
+    <div class="row" id="prefSections">
+      <label><input type="checkbox" data-sec="situation" checked> My situations</label>
+      <label><input type="checkbox" data-sec="style" checked> Styles I like</label>
+      <label><input type="checkbox" data-sec="tempo" checked> Energy &amp; tempo</label>
+      <label><input type="checkbox" data-sec="day" checked> Shape of my day</label>
+      <label><input type="checkbox" data-sec="sound" checked> Sound character</label>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section id="sec-profile">
+    <h2>What it has learned</h2>
+    <p class="sub">This profile lives only on this device, in this browser. Erase it and the composer starts fresh — nothing exists anywhere else to erase.</p>
+    <div id="affinityList"></div>
+    <div class="row" style="margin-top:12px">
+      <button id="btnErase">Erase everything on this device</button>
+      <span class="fineprint" id="eraseNote"></span>
+    </div>
+  </section>
+
+  <!-- ============ PREMIUM ============ -->
+  <section class="premium" id="sec-premium">
+    <h2>Premium <span class="badge">PREMIUM</span></h2>
+    <p class="sub">Deeper personalization, for when the free composer knows you well. These are Premium features —
+      shown here so you can see the shape of it. They are <b>not</b> part of this version and are not switched on.</p>
+    <div class="feat"><span>AI vocals — a sung voice on your theme song, in or out, your choice</span><span class="pill off">Premium</span></div>
+    <div class="feat"><span>Extended personalised styles — genres shaped around your own listening, beyond the six house styles</span><span class="pill off">Premium</span></div>
+    <div class="feat"><span>Additional sound effects — real-world textures woven into the soundtrack (needs tighter training to stay relevant)</span><span class="pill off">Premium</span></div>
+    <div class="row" style="margin-top:10px">
+      <button disabled>AI vocals: off (Premium)</button>
+      <button disabled>Sound effects: off (Premium)</button>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <p><b>Privacy, plainly:</b> sensors off by default and individually switched; sensor readings are used live on this
+  device and are not stored or transmitted; your learned profile and settings are stored only in this browser on this
+  device and can be erased above at any time; this page makes no network calls at all — view source and check.
+  Music is generated procedurally on your device; there are no samples and no streaming.</p>
+  <p>The.Me™ — v1. A DataMolecular secure production.</p>
+</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   The.Me™ — v1
+   A fully local, procedural music composer. No network calls, no
+   samples, no accounts. All state lives in this browser on this device.
+   Structure:
+     1. Utilities + seeded RNG
+     2. Music theory data (scales, genres, situations)
+     3. Pure composer: buildScore() -> list of note events (no audio API)
+     4. Audio renderer: voices that can play a score live or offline
+     5. Live engine + rolling clip buffer
+     6. Sensors (off by default, individually permissioned)
+     7. Profile + training (questions, fade schedule, learning signals)
+     8. UI wiring
+   ===================================================================== */
+
+/* ---------- 1. Utilities + seeded RNG ---------- */
+function mulberry32(seed){
+  let a = seed >>> 0;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hashStr(s){
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+function pickWeighted(rng, entries){ // entries: [[value, weight], ...]
+  let total = 0; for (const e of entries) total += Math.max(0, e[1]);
+  if (total <= 0) return entries[0][0];
+  let r = rng() * total;
+  for (const e of entries){ r -= Math.max(0, e[1]); if (r <= 0) return e[0]; }
+  return entries[entries.length - 1][0];
+}
+
+/* ---------- 2. Music theory data ---------- */
+const SCALES = {
+  major:      [0, 2, 4, 5, 7, 9, 11],
+  minor:      [0, 2, 3, 5, 7, 8, 10],
+  dorian:     [0, 2, 3, 5, 7, 9, 10],
+  lydian:     [0, 2, 4, 6, 7, 9, 11],
+  mixolydian: [0, 2, 4, 5, 7, 9, 10],
+  pentMajor:  [0, 2, 4, 7, 9],
+  pentMinor:  [0, 3, 5, 7, 10]
+};
+/* Chord progressions are scale-degree indices (0-based) with Roman flavour
+   noted in comments; the composer resolves them against the genre's scale. */
+const GENRES = {
+  ambient: {
+    label: "Ambient", tempo: [50, 64], scale: "dorian", altScale: "lydian",
+    root: 50, progression: [0, 5, 3, 6], chordBeats: 8,       // i – VII – VI – III, one chord / 2 bars
+    pad: "padSoft", bass: "swell", melody: "sine", melodyScale: "pentMinor",
+    melodyDensity: 0.16, arp: null, drums: null, brightness: 0.35, swing: 0
+  },
+  cinematic: {
+    label: "Cinematic", tempo: [62, 80], scale: "minor", altScale: "major",
+    root: 48, progression: [0, 5, 2, 6], chordBeats: 4,       // i – VI – III – VII
+    pad: "padStrings", bass: "low", melody: "piano", melodyScale: "minor",
+    melodyDensity: 0.30, arp: "eighths", drums: "cinematic", brightness: 0.55, swing: 0
+  },
+  lofi: {
+    label: "Lo-Fi", tempo: [70, 86], scale: "major", altScale: "dorian",
+    root: 52, progression: [0, 3, 1, 4], chordBeats: 4,       // Imaj7 – IVmaj7 – ii7 – V7 (jazzy loop)
+    pad: "epiano", bass: "round", melody: "epiano", melodyScale: "pentMajor",
+    melodyDensity: 0.26, arp: null, drums: "lofi", brightness: 0.45, swing: 0.14, sevenths: true, crackle: true
+  },
+  electronic: {
+    label: "Electronic Pulse", tempo: [112, 126], scale: "minor", altScale: "dorian",
+    root: 45, progression: [0, 0, 5, 6], chordBeats: 4,       // i – i – VI – VII driving
+    pad: "padSynth", bass: "pulse", melody: "pluck", melodyScale: "pentMinor",
+    melodyDensity: 0.34, arp: "sixteenths", drums: "fourfloor", brightness: 0.7, swing: 0
+  },
+  folk: {
+    label: "Acoustic / Folk", tempo: [84, 102], scale: "major", altScale: "mixolydian",
+    root: 52, progression: [0, 4, 5, 3], chordBeats: 4,       // I – V – vi – IV
+    pad: "pluckChord", bass: "low", melody: "whistle", melodyScale: "pentMajor",
+    melodyDensity: 0.30, arp: "fingerpick", drums: "shaker", brightness: 0.6, swing: 0.03
+  },
+  orchestral: {
+    label: "Orchestral-Lite", tempo: [66, 92], scale: "major", altScale: "minor",
+    root: 50, progression: [0, 3, 4, 4], chordBeats: 4,       // I – IV – V – V
+    pad: "padStrings", bass: "pizz", melody: "legato", melodyScale: "major",
+    melodyDensity: 0.32, arp: "harp", drums: null, brightness: 0.55, swing: 0
+  }
+};
+const GENRE_KEYS = Object.keys(GENRES);
+
+/* Situation classes bias tempo, density and brightness of any genre. */
+const SITUATIONS = {
+  rest:     { label: "Rest",     tempoMul: 0.85, densityMul: 0.55, brightAdd: -0.15, preferDark: true  },
+  focus:    { label: "Focus",    tempoMul: 0.95, densityMul: 0.75, brightAdd:  0.0,  preferDark: false },
+  movement: { label: "Movement", tempoMul: 1.15, densityMul: 1.30, brightAdd:  0.10, preferDark: false },
+  travel:   { label: "Travel",   tempoMul: 1.05, densityMul: 1.05, brightAdd:  0.05, preferDark: false },
+  evening:  { label: "Evening",  tempoMul: 0.90, densityMul: 0.65, brightAdd: -0.10, preferDark: true  }
+};
+const SITUATION_KEYS = Object.keys(SITUATIONS);
+
+/* ---------- 3. Pure composer ----------
+   buildScore(opts) returns { events, tempo, totalBeats, genre, situation }.
+   Event: { beat, dur (beats), midi, voice, gain, pan? } for notes;
+          { beat, kind } for percussion ('kick','hat','snare','shaker','tom','crackle').
+   No audio API is touched here — this function runs identically in a
+   test harness, the live scheduler, and the offline WAV renderer.    */
+function chordTones(scaleNotes, degree, sevenths){
+  // Triad (or 7th) built by stacking thirds inside the scale.
+  const n = scaleNotes.length;
+  const idx = [0, 2, 4]; if (sevenths) idx.push(6);
+  return idx.map(k => {
+    const pos = degree + k;
+    const oct = Math.floor(pos / n);
+    return scaleNotes[pos % n] + 12 * oct;
+  });
+}
+function buildScore(opts){
+  const genre = GENRES[opts.genre];
+  const sit = SITUATIONS[opts.situation] || SITUATIONS.focus;
+  const rng = mulberry32(opts.seed >>> 0);
+  const sections = opts.sections; // [{name, bars, densityMul, melodyUp}]
+  const scaleName = sit.preferDark && rng() < 0.6 ? genre.scale :
+                    (rng() < 0.5 ? genre.scale : genre.altScale);
+  const scaleNotes = SCALES[scaleName];
+  const melScaleNotes = SCALES[genre.melodyScale] || scaleNotes;
+  let tempo = (genre.tempo[0] + rng() * (genre.tempo[1] - genre.tempo[0])) * sit.tempoMul;
+  tempo = clamp(tempo * (opts.tempoBias || 1), 40, 140);
+  const brightness = clamp(genre.brightness + sit.brightAdd + (opts.brightAdd || 0), 0.1, 1);
+  const densityMul = (opts.densityMul || 1) * sit.densityMul;
+  const events = [];
+  let beat = 0;
+  let melIdx = 4; // random-walk position in melody scale
+  const beatsPerBar = 4;
+
+  for (const sec of sections){
+    const secDensity = genre.melodyDensity * densityMul * (sec.densityMul || 1);
+    for (let bar = 0; bar < sec.bars; bar++){
+      const barStart = beat + bar * beatsPerBar;
+      const chordsThisBar = beatsPerBar / genre.chordBeats;
+      for (let c = 0; c < chordsThisBar; c++){
+        const chordBeat = barStart + c * genre.chordBeats;
+        const progPos = Math.floor((bar * chordsThisBar + c)) % genre.progression.length;
+        const degree = genre.progression[progPos];
+        const tones = chordTones(scaleNotes, degree, !!genre.sevenths);
+        const chordRootMidi = genre.root + tones[0];
+        // Pad / chord voice: whole chord, one event per tone.
+        for (let ti = 0; ti < tones.length; ti++){
+          events.push({ beat: chordBeat, dur: genre.chordBeats * 0.98,
+            midi: genre.root + tones[ti] + (genre.pad === "pluckChord" ? 12 : 0),
+            voice: genre.pad, gain: genre.pad === "epiano" ? 0.16 : 0.11, brightness });
+        }
+        // Bass line per genre behaviour.
+        if (genre.bass === "swell"){
+          events.push({ beat: chordBeat, dur: genre.chordBeats, midi: chordRootMidi - 12, voice: "bassSwell", gain: 0.10, brightness });
+        } else if (genre.bass === "pulse"){
+          for (let s = 0; s < genre.chordBeats * 2; s++)
+            events.push({ beat: chordBeat + s * 0.5, dur: 0.42, midi: chordRootMidi - 12, voice: "bassPulse", gain: 0.20, brightness });
+        } else if (genre.bass === "pizz"){
+          events.push({ beat: chordBeat, dur: 0.5, midi: chordRootMidi - 12, voice: "pluck", gain: 0.22, brightness });
+          events.push({ beat: chordBeat + 2, dur: 0.5, midi: chordRootMidi - 5, voice: "pluck", gain: 0.16, brightness });
+        } else { // 'low' / 'round'
+          events.push({ beat: chordBeat, dur: genre.chordBeats * 0.9, midi: chordRootMidi - 12,
+            voice: genre.bass === "round" ? "bassRound" : "bassLow", gain: 0.20, brightness });
+          if (genre.chordBeats >= 4 && rng() < 0.5)
+            events.push({ beat: chordBeat + 3, dur: 0.6, midi: chordRootMidi - 5,
+              voice: genre.bass === "round" ? "bassRound" : "bassLow", gain: 0.13, brightness });
+        }
+        // Arpeggio patterns.
+        if (genre.arp){
+          const stepsPerBeat = genre.arp === "sixteenths" ? 4 : genre.arp === "fingerpick" ? 2 : 2;
+          const totalSteps = Math.floor(genre.chordBeats * stepsPerBeat);
+          const pat = genre.arp === "fingerpick" ? [0, 1, 2, 1] : null;
+          for (let s = 0; s < totalSteps; s++){
+            const p = pat ? pat[s % pat.length] : s % tones.length;
+            const when = chordBeat + s / stepsPerBeat;
+            const g = genre.arp === "harp" ? 0.10 : 0.09;
+            if (genre.arp !== "eighths" || s % 2 === 0)
+              events.push({ beat: when, dur: 0.4, midi: genre.root + tones[p] + 12,
+                voice: genre.arp === "harp" ? "harp" : "pluck", gain: g, brightness });
+          }
+        }
+      }
+      // Percussion for the bar.
+      if (genre.drums){
+        for (let s = 0; s < 16; s++){
+          const b = barStart + s * 0.25;
+          const sw = genre.swing && s % 2 === 1 ? genre.swing * 0.25 : 0;
+          const bb = b + sw;
+          if (genre.drums === "fourfloor"){
+            if (s % 4 === 0) events.push({ beat: bb, kind: "kick" });
+            if (s % 4 === 2) events.push({ beat: bb, kind: "hat", gain: 0.5 });
+            if (s % 8 === 4) events.push({ beat: bb, kind: "snare" });
+          } else if (genre.drums === "lofi"){
+            if (s === 0 || s === 7 || s === 10) events.push({ beat: bb, kind: "kick", gain: 0.8 });
+            if (s === 4 || s === 12) events.push({ beat: bb, kind: "snare", gain: 0.7 });
+            if (s % 2 === 0) events.push({ beat: bb, kind: "hat", gain: 0.28 });
+          } else if (genre.drums === "cinematic"){
+            if (s === 0) events.push({ beat: bb, kind: "tom", gain: sec.name === "chorus" ? 0.9 : 0.45 });
+            if (sec.name === "chorus" && s === 8) events.push({ beat: bb, kind: "tom", gain: 0.6 });
+          } else if (genre.drums === "shaker"){
+            if (s % 2 === 0) events.push({ beat: bb, kind: "shaker", gain: s % 4 === 0 ? 0.5 : 0.3 });
+          }
+        }
+      }
+      // Melody: random walk over the melody scale, density-gated, 8th-note grid.
+      const steps = 8;
+      for (let s = 0; s < steps; s++){
+        if (rng() > secDensity * 2.2) continue;
+        melIdx += Math.floor(rng() * 5) - 2;
+        melIdx = clamp(melIdx, 0, melScaleNotes.length * 2 - 1);
+        const oct = Math.floor(melIdx / melScaleNotes.length);
+        const note = genre.root + 24 + melScaleNotes[melIdx % melScaleNotes.length] + 12 * oct
+                     + (sec.melodyUp ? 0 : 0);
+        const dur = rng() < 0.25 ? 1.0 : 0.5;
+        events.push({ beat: barStart + s * 0.5 + (genre.swing && s % 2 === 1 ? genre.swing * 0.5 : 0),
+          dur, midi: note, voice: genre.melody, gain: sec.name === "chorus" ? 0.20 : 0.16, brightness });
+      }
+    }
+    beat += sec.bars * beatsPerBar;
+  }
+  if (genre.crackle) events.push({ beat: 0, dur: beat, voice: "crackle", gain: 0.05, brightness });
+  events.sort((a, b) => a.beat - b.beat);
+  return { events, tempo, totalBeats: beat, genre: opts.genre, situation: opts.situation, scaleName };
+}
+
+/* Theme song form: intro / verse / chorus / verse / chorus / outro. */
+const THEME_FORM = [
+  { name: "intro",  bars: 4, densityMul: 0.5 },
+  { name: "verse",  bars: 8, densityMul: 0.9 },
+  { name: "chorus", bars: 8, densityMul: 1.25, melodyUp: true },
+  { name: "verse",  bars: 8, densityMul: 0.9 },
+  { name: "chorus", bars: 8, densityMul: 1.3, melodyUp: true },
+  { name: "outro",  bars: 4, densityMul: 0.45 }
+];
+/* Live mode form: endless 4-bar blocks generated on demand. */
+const LIVE_FORM = [{ name: "live", bars: 4, densityMul: 1.0 }];
+
+/* ---------- 4. Audio renderer ----------
+   Voices are small synthesized instruments. The same playEvent() renders
+   into a live AudioContext (through the master chain) or into an
+   OfflineAudioContext (theme-song WAV export). No samples anywhere.   */
+function makeMaster(ctx){
+  const master = ctx.createGain(); master.gain.value = 0.8;
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -18; comp.ratio.value = 6;
+  master.connect(comp); comp.connect(ctx.destination);
+  return { master, out: comp };
+}
+function adsr(g, t, peak, a, d, sustainLevel, r, dur){
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + a);
+  g.gain.exponentialRampToValueAtTime(Math.max(peak * sustainLevel, 0.0002), t + a + d);
+  const relStart = Math.max(t + a + d, t + dur - r);
+  g.gain.setValueAtTime(Math.max(peak * sustainLevel, 0.0002), relStart);
+  g.gain.exponentialRampToValueAtTime(0.0001, relStart + r);
+}
+function voiceOsc(ctx, dest, type, freq, t, dur, peak, a, d, s, r, cutoff){
+  const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq;
+  const g = ctx.createGain();
+  let node = o;
+  if (cutoff){
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = cutoff; f.Q.value = 0.6;
+    o.connect(f); node = f;
+  }
+  node.connect(g); g.connect(dest);
+  adsr(g, t, peak, a, d, s, r, dur);
+  o.start(t); o.stop(t + dur + r + 0.1);
+  return o;
+}
+function noiseBuffer(ctx){
+  if (ctx.__nb) return ctx.__nb;
+  const len = ctx.sampleRate * 1.2;
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  ctx.__nb = buf; return buf;
+}
+function noiseHit(ctx, dest, t, dur, peak, filterType, freq, q){
+  const src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx);
+  src.playbackRate.value = 0.9 + Math.random() * 0.2;
+  const f = ctx.createBiquadFilter(); f.type = filterType; f.frequency.value = freq; f.Q.value = q || 0.8;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(peak, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f); f.connect(g); g.connect(dest);
+  src.start(t, Math.random()); src.stop(t + dur + 0.05);
+}
+function playEvent(ctx, dest, ev, whenSec, secPerBeat){
+  const t = whenSec;
+  const dur = Math.max(0.05, (ev.dur || 0.25) * secPerBeat);
+  const g0 = ev.gain != null ? ev.gain : 0.15;
+  const bright = ev.brightness != null ? ev.brightness : 0.5;
+  if (ev.kind){ // percussion
+    const p = (ev.gain != null ? ev.gain : 1);
+    if (ev.kind === "kick"){
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.11);
+      g.gain.setValueAtTime(0.55 * p, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+      o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.3);
+    } else if (ev.kind === "hat"){ noiseHit(ctx, dest, t, 0.05, 0.10 * p, "highpass", 7000);
+    } else if (ev.kind === "snare"){ noiseHit(ctx, dest, t, 0.16, 0.20 * p, "bandpass", 1800, 0.7);
+      voiceOsc(ctx, dest, "triangle", 190, t, 0.08, 0.08 * p, 0.002, 0.03, 0.2, 0.03);
+    } else if (ev.kind === "shaker"){ noiseHit(ctx, dest, t, 0.09, 0.07 * p, "highpass", 5200);
+    } else if (ev.kind === "tom"){
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.frequency.setValueAtTime(98, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.3);
+      g.gain.setValueAtTime(0.4 * p, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+      o.connect(g); g.connect(dest); o.start(t); o.stop(t + 0.5);
+    }
+    return;
+  }
+  const f = midiHz(ev.midi);
+  const cutoff = 400 + bright * 3800;
+  switch (ev.voice){
+    case "padSoft":
+      voiceOsc(ctx, dest, "triangle", f, t, dur, g0 * 0.6, dur * 0.3, dur * 0.3, 0.7, dur * 0.4, cutoff * 0.7);
+      voiceOsc(ctx, dest, "sine", f * 1.003, t, dur, g0 * 0.5, dur * 0.35, dur * 0.3, 0.7, dur * 0.4);
+      break;
+    case "padStrings":
+      voiceOsc(ctx, dest, "sawtooth", f, t, dur, g0 * 0.32, dur * 0.22, dur * 0.25, 0.75, dur * 0.3, cutoff);
+      voiceOsc(ctx, dest, "sawtooth", f * 0.997, t, dur, g0 * 0.28, dur * 0.25, dur * 0.25, 0.75, dur * 0.3, cutoff);
+      break;
+    case "padSynth":
+      voiceOsc(ctx, dest, "sawtooth", f, t, dur, g0 * 0.4, 0.02, dur * 0.4, 0.5, 0.08, cutoff);
+      break;
+    case "epiano":
+      voiceOsc(ctx, dest, "sine", f, t, dur, g0, 0.004, 0.5, 0.25, 0.4);
+      voiceOsc(ctx, dest, "sine", f * 2, t, dur * 0.5, g0 * 0.35, 0.002, 0.18, 0.1, 0.15);
+      voiceOsc(ctx, dest, "sine", f * 3.01, t, dur * 0.3, g0 * 0.12, 0.002, 0.08, 0.05, 0.08);
+      break;
+    case "piano":
+      voiceOsc(ctx, dest, "triangle", f, t, dur, g0, 0.003, 0.35, 0.3, 0.5, cutoff + 1200);
+      voiceOsc(ctx, dest, "sine", f * 2, t, dur * 0.4, g0 * 0.3, 0.002, 0.12, 0.1, 0.2);
+      break;
+    case "pluck": case "pluckChord":
+      voiceOsc(ctx, dest, "triangle", f, t, Math.max(dur, 0.3), g0, 0.003, 0.16, 0.08, 0.22, cutoff + 600);
+      break;
+    case "harp":
+      voiceOsc(ctx, dest, "sine", f, t, Math.max(dur, 0.7), g0, 0.002, 0.5, 0.15, 0.5);
+      voiceOsc(ctx, dest, "sine", f * 2, t, dur * 0.4, g0 * 0.25, 0.002, 0.15, 0.05, 0.2);
+      break;
+    case "sine":
+      voiceOsc(ctx, dest, "sine", f, t, dur, g0, 0.06, 0.2, 0.6, 0.25);
+      break;
+    case "whistle": {
+      const o = voiceOsc(ctx, dest, "sine", f, t, dur, g0, 0.05, 0.1, 0.8, 0.12);
+      const lfo = ctx.createOscillator(); const lg = ctx.createGain();
+      lfo.frequency.value = 5.2; lg.gain.value = f * 0.006;
+      lfo.connect(lg); lg.connect(o.frequency); lfo.start(t + 0.15); lfo.stop(t + dur + 0.2);
+      break; }
+    case "legato": {
+      const o = voiceOsc(ctx, dest, "sawtooth", f, t, dur, g0 * 0.55, 0.09, 0.15, 0.8, 0.15, cutoff);
+      const lfo = ctx.createOscillator(); const lg = ctx.createGain();
+      lfo.frequency.value = 4.6; lg.gain.value = f * 0.004;
+      lfo.connect(lg); lg.connect(o.frequency); lfo.start(t + 0.2); lfo.stop(t + dur + 0.2);
+      break; }
+    case "bassSwell":
+      voiceOsc(ctx, dest, "sine", f, t, dur, g0, dur * 0.35, dur * 0.3, 0.7, dur * 0.35);
+      break;
+    case "bassLow":
+      voiceOsc(ctx, dest, "sine", f, t, dur, g0, 0.01, 0.2, 0.7, 0.15);
+      voiceOsc(ctx, dest, "triangle", f, t, dur * 0.6, g0 * 0.4, 0.008, 0.15, 0.5, 0.1, cutoff * 0.5);
+      break;
+    case "bassRound":
+      voiceOsc(ctx, dest, "sine", f, t, dur, g0, 0.006, 0.25, 0.45, 0.25);
+      voiceOsc(ctx, dest, "sine", f * 2, t, dur * 0.5, g0 * 0.3, 0.004, 0.1, 0.2, 0.15);
+      break;
+    case "bassPulse":
+      voiceOsc(ctx, dest, "sawtooth", f, t, dur, g0 * 0.6, 0.004, 0.1, 0.4, 0.05, cutoff * 0.8);
+      voiceOsc(ctx, dest, "square", f, t, dur, g0 * 0.22, 0.004, 0.08, 0.3, 0.04, cutoff * 0.6);
+      break;
+    case "crackle": {
+      // Vinyl crackle: a looping filtered noise bed with random pops,
+      // rendered as a series of short hits across the event duration.
+      const steps = Math.floor(dur / 0.07);
+      const rngC = mulberry32(1234);
+      for (let i = 0; i < steps; i++){
+        if (rngC() < 0.16) noiseHit(ctx, dest, t + i * 0.07, 0.012, g0 * (0.4 + rngC() * 0.8), "highpass", 2600);
+      }
+      const src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx); src.loop = true;
+      const flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.value = 3400; flt.Q.value = 0.4;
+      const gg = ctx.createGain(); gg.gain.value = g0 * 0.16;
+      src.connect(flt); flt.connect(gg); gg.connect(dest);
+      src.start(t, Math.random()); src.stop(t + dur);
+      break; }
+    default:
+      voiceOsc(ctx, dest, "sine", f, t, dur, g0, 0.01, 0.2, 0.5, 0.2);
+  }
+}
+
+/* WAV encoder (16-bit PCM) for a rendered AudioBuffer. */
+function bufferToWav(buf){
+  const nCh = Math.min(2, buf.numberOfChannels);
+  const sr = buf.sampleRate, len = buf.length;
+  const bytes = 44 + len * nCh * 2;
+  const ab = new ArrayBuffer(bytes); const v = new DataView(ab);
+  const wstr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+  wstr(0, "RIFF"); v.setUint32(4, bytes - 8, true); wstr(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, nCh, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * nCh * 2, true);
+  v.setUint16(32, nCh * 2, true); v.setUint16(34, 16, true); wstr(36, "data");
+  v.setUint32(40, len * nCh * 2, true);
+  const chans = []; for (let c = 0; c < nCh; c++) chans.push(buf.getChannelData(c));
+  let off = 44;
+  for (let i = 0; i < len; i++){
+    for (let c = 0; c < nCh; c++){
+      const s = clamp(chans[c][i], -1, 1);
+      v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true); off += 2;
+    }
+  }
+  return new Blob([ab], { type: "audio/wav" });
+}
+
+/* Render a whole score offline -> WAV blob (theme song export). */
+async function renderScoreToWav(score){
+  const secPerBeat = 60 / score.tempo;
+  const durSec = score.totalBeats * secPerBeat + 1.2;
+  const sr = 44100;
+  const off = new OfflineAudioContext(2, Math.ceil(durSec * sr), sr);
+  const chain = makeMaster(off);
+  for (const ev of score.events)
+    playEvent(off, chain.master, ev, 0.05 + ev.beat * secPerBeat, secPerBeat);
+  const buf = await off.startRendering();
+  return bufferToWav(buf);
+}
+function downloadBlob(blob, filename){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+
+/* ---------- 5. Live engine + rolling clip buffer ----------
+   One shared AudioContext. A lookahead scheduler (25 ms tick, 0.12 s
+   horizon) plays events from a queue. Live mode keeps generating 4-bar
+   blocks; theme mode loads one fixed score. The master output is also
+   tapped into a MediaStreamDestination recorded in 2 s chunks, keeping
+   only the user's rolling-buffer window — that is the clip source.   */
+const Engine = {
+  ctx: null, chain: null, streamDest: null,
+  playing: false, mode: null,           // 'live' | 'theme'
+  queue: [],                            // events pending, sorted by beat
+  scoreTempo: 100, secPerBeat: 0.6,
+  nextBeat: 0,                          // next beat not yet generated (live)
+  startCtxTime: 0, startBeat: 0,        // scheduling anchor
+  timer: null, genOpts: null,
+  recorder: null, chunks: [],           // {blob, start (ms epoch), end}
+  bufferMin: 10, recording: false,
+
+  ensureCtx(){
+    if (this.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    this.ctx = new AC();
+    this.chain = makeMaster(this.ctx);
+    this.streamDest = this.ctx.createMediaStreamDestination();
+    this.chain.out.connect(this.streamDest);
+  },
+  setVolume(v){ if (this.chain) this.chain.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05); },
+
+  startScore(score, onEnded){
+    this.ensureCtx();
+    this.stop(false);
+    this.mode = "theme"; this.playing = true;
+    this.scoreTempo = score.tempo; this.secPerBeat = 60 / score.tempo;
+    this.queue = score.events.slice();
+    this.totalBeats = score.totalBeats;
+    this.startCtxTime = this.ctx.currentTime + 0.08; this.startBeat = 0;
+    this.onEnded = onEnded || null;
+    this.timer = setInterval(() => this.tick(), 25);
+    this.startRecording();
+  },
+  startLive(genOpts){
+    this.ensureCtx();
+    this.stop(false);
+    this.mode = "live"; this.playing = true;
+    this.genOpts = genOpts;
+    const first = buildScore(Object.assign({}, genOpts, { sections: LIVE_FORM }));
+    this.scoreTempo = first.tempo; this.secPerBeat = 60 / first.tempo;
+    this.queue = first.events.slice();
+    this.nextBeat = first.totalBeats;
+    this.startCtxTime = this.ctx.currentTime + 0.08; this.startBeat = 0;
+    this.onEnded = null;
+    this.timer = setInterval(() => this.tick(), 25);
+    this.startRecording();
+  },
+  /* Live mode can re-aim (new situation/genre) without stopping the
+     audio graph: regenerate from the next block boundary. */
+  reAim(genOpts){
+    if (this.mode !== "live" || !this.playing) return;
+    this.genOpts = genOpts;
+    const nowBeat = this.startBeat + (this.ctx.currentTime - this.startCtxTime) / this.secPerBeat;
+    this.queue = this.queue.filter(ev => ev.beat < this.nextBeat && ev.beat >= Math.floor(nowBeat));
+    // Tempo of the running block is kept until the block ends to avoid a
+    // scheduling tear; new blocks use the new options (same tempo basis).
+    this.nextBeat = Math.max(this.nextBeat, Math.ceil(nowBeat / 16) * 16);
+  },
+  tick(){
+    if (!this.playing) return;
+    const horizon = this.ctx.currentTime + 0.12;
+    // Generate more live blocks if the queue is running low.
+    if (this.mode === "live"){
+      const horizonBeat = this.startBeat + (horizon - this.startCtxTime) / this.secPerBeat;
+      while (this.nextBeat < horizonBeat + 32){
+        const block = buildScore(Object.assign({}, this.genOpts, {
+          sections: LIVE_FORM, seed: (this.genOpts.seed + this.nextBeat * 7919) >>> 0
+        }));
+        // Keep the established tempo so old and new blocks line up.
+        for (const ev of block.events){
+          ev.beat += this.nextBeat;
+          this.queue.push(ev);
+        }
+        this.nextBeat += block.totalBeats;
+      }
+      this.queue.sort((a, b) => a.beat - b.beat);
+    }
+    while (this.queue.length){
+      const ev = this.queue[0];
+      const when = this.startCtxTime + (ev.beat - this.startBeat) * this.secPerBeat;
+      if (when > horizon) break;
+      this.queue.shift();
+      if (when >= this.ctx.currentTime - 0.05)
+        playEvent(this.ctx, this.chain.master, ev, Math.max(when, this.ctx.currentTime + 0.01), this.secPerBeat);
+    }
+    if (this.mode === "theme" && !this.queue.length){
+      const endAt = this.startCtxTime + (this.totalBeats - this.startBeat) * this.secPerBeat;
+      if (this.ctx.currentTime > endAt + 0.3){
+        const cb = this.onEnded; this.stop(false);
+        if (cb) cb();
+      }
+    }
+  },
+  stop(clearQueue = true){
+    if (this.timer){ clearInterval(this.timer); this.timer = null; }
+    this.playing = false; this.mode = null;
+    if (clearQueue) this.queue = [];
+    this.stopRecording();
+  },
+  /* --- Rolling buffer recording --- */
+  startRecording(){
+    if (this.recording || !this.streamDest) return;
+    if (typeof MediaRecorder === "undefined") return;
+    let mime = "";
+    for (const m of ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"]){
+      if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)){ mime = m; break; }
+    }
+    try {
+      this.recorder = new MediaRecorder(this.streamDest.stream, mime ? { mimeType: mime } : undefined);
+    } catch (e){ this.recorder = null; return; }
+    this.recMime = this.recorder.mimeType || mime || "audio/webm";
+    let lastStart = Date.now();
+    this.recorder.ondataavailable = (e) => {
+      const now = Date.now();
+      if (e.data && e.data.size) this.chunks.push({ blob: e.data, start: lastStart, end: now });
+      lastStart = now;
+      const cutoff = now - this.bufferMin * 60000 - 4000;
+      while (this.chunks.length > 1 && this.chunks[0].end < cutoff) this.chunks.shift();
+    };
+    this.recorder.start(2000);
+    this.recording = true;
+  },
+  stopRecording(){
+    if (this.recorder && this.recording){
+      try { this.recorder.stop(); } catch (e){ /* already stopped */ }
+    }
+    this.recording = false; this.recorder = null;
+    this.chunks = [];
+  },
+  /* Assemble a clip of the last `minutes` from recorded chunks.
+     Boundary note: chunks are 2 s, so a clip may overhang the requested
+     window by up to one chunk at the start. Returns null if not enough
+     has been recorded yet. */
+  makeClip(minutes){
+    if (!this.chunks.length) return null;
+    const now = Date.now();
+    const from = now - minutes * 60000;
+    const sel = this.chunks.filter(c => c.end > from);
+    if (!sel.length) return null;
+    const coveredSec = (now - sel[0].start) / 1000;
+    const blob = new Blob(sel.map(c => c.blob), { type: this.recMime || "audio/webm" });
+    const ext = (this.recMime || "").includes("ogg") ? "ogg" : (this.recMime || "").includes("mp4") ? "m4a" : "webm";
+    return { blob, coveredSec, ext };
+  }
+};
+
+/* ---------- 6. Profile + training ----------
+   The profile is the composer's memory of the user. It lives in
+   localStorage — this browser, this device, nowhere else — and the
+   Erase button wipes it completely. Signals: theme saves and clip
+   saves are positive ("more like this"); rescoring is a correction
+   ("not quite me"). Question frequency fades as coherence rises:
+   6/day -> 1/day -> 1-3/week, per Bob's spec.                    */
+const LS_KEYS = { profile: "theme_profile_v1", train: "theme_training_v1", prefs: "theme_prefs_v1" };
+function lsGet(k, fallback){
+  try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+  catch (e){ return fallback; }
+}
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e){ /* storage off/full: run session-only */ } }
+
+function defaultProfile(){
+  const aff = {}; for (const g of GENRE_KEYS) aff[g] = 1.0;
+  const sitGenre = {}; for (const s of SITUATION_KEYS){ sitGenre[s] = {}; for (const g of GENRE_KEYS) sitGenre[s][g] = 1.0; }
+  return {
+    affinity: aff,                 // genre -> weight
+    sitGenre,                      // situation -> genre -> weight
+    tempoBias: {},                 // situation -> multiplier (learned)
+    densityMul: 1.0, brightAdd: 0, // global character
+    saves: 0, rescores: 0, clips: 0,
+    genreRescores: {},             // genre -> correction count (drift watch)
+    createdAt: Date.now()
+  };
+}
+let Profile = lsGet(LS_KEYS.profile, null) || defaultProfile();
+function saveProfile(){ lsSet(LS_KEYS.profile, Profile); }
+
+let Training = lsGet(LS_KEYS.train, null) || {
+  answers: 0, consistent: 0, askedByDay: {}, // "YYYY-MM-DD" -> count
+  askedByWeek: {},                          // "YYYY-Www" -> count
+  history: [],                              // {q, section, choice, day}
+  lastFineTuneDay: ""
+};
+function saveTraining(){ lsSet(LS_KEYS.train, Training); }
+
+let Prefs = lsGet(LS_KEYS.prefs, null) || {
+  askFrom: "08:00", askTo: "21:00",
+  sections: { situation: true, style: true, tempo: true, day: true, sound: true }
+};
+function savePrefs(){ lsSet(LS_KEYS.prefs, Prefs); }
+
+function dayKey(d){ d = d || new Date(); return d.toISOString().slice(0, 10); }
+function weekKey(d){
+  d = d || new Date();
+  const onejan = new Date(d.getFullYear(), 0, 1);
+  const wk = Math.ceil((((d - onejan) / 86400000) + onejan.getDay() + 1) / 7);
+  return d.getFullYear() + "-W" + String(wk).padStart(2, "0");
+}
+/* Coherence: how consistently the music lands. Heuristic, documented in
+   the build note: saves and consistent answers raise it; rescoring
+   (corrections) tempers it. 0..1. */
+function coherence(){
+  const saves = Profile.saves + Profile.clips;
+  const total = saves + Profile.rescores;
+  const behaviour = total > 0 ? saves / total : 0.5;
+  const answered = clamp(Training.answers / 24, 0, 1);
+  const consist = Training.answers > 3 ? Training.consistent / Training.answers : 0.5;
+  return clamp(0.45 * behaviour + 0.35 * answered + 0.20 * consist, 0, 1);
+}
+/* Stage from coherence: 1 Learning (6/day), 2 Settling (1/day),
+   3 Maintenance (2/week). */
+function trainStage(){
+  const c = coherence();
+  if (c < 0.45) return { n: 1, name: "Learning — up to 6 questions a day", perDay: 6, perWeek: 42 };
+  if (c < 0.75) return { n: 2, name: "Settling — about 1 question a day", perDay: 1, perWeek: 7 };
+  return { n: 3, name: "Maintenance — 1 to 3 questions a week, just to verify", perDay: 1, perWeek: 2 };
+}
+function questionsLeftToday(){
+  const st = trainStage();
+  const usedDay = Training.askedByDay[dayKey()] || 0;
+  const usedWeek = Training.askedByWeek[weekKey()] || 0;
+  if (st.n === 3) return clamp(Math.min(st.perWeek - usedWeek, 1 - usedDay), 0, 1) > 0 && usedWeek < st.perWeek ? 1 : 0;
+  return Math.max(0, st.perDay - usedDay);
+}
+
+/* --- Learning signals --- */
+function signalSave(kind, genre, situation){
+  if (kind === "theme") Profile.saves++; else Profile.clips++;
+  if (genre){ Profile.affinity[genre] = clamp((Profile.affinity[genre] || 1) + 0.25, 0.2, 4); }
+  if (genre && situation && Profile.sitGenre[situation])
+    Profile.sitGenre[situation][genre] = clamp((Profile.sitGenre[situation][genre] || 1) + 0.3, 0.2, 4);
+  saveProfile();
+}
+function signalRescore(genre, situation){
+  Profile.rescores++;
+  if (genre){
+    Profile.affinity[genre] = clamp((Profile.affinity[genre] || 1) - 0.12, 0.2, 4);
+    Profile.genreRescores[genre] = (Profile.genreRescores[genre] || 0) + 1;
+  }
+  saveProfile();
+}
+/* Drift: a genre corrected twice since the last fine-tune earns one
+   targeted fine-tune question, even in Maintenance. */
+function driftCategory(){
+  for (const g of GENRE_KEYS) if ((Profile.genreRescores[g] || 0) >= 2) return g;
+  return null;
+}
+
+/* --- Choosing what to play from the profile --- */
+function bestGenreFor(situation, rng){
+  const w = Profile.sitGenre[situation] || {};
+  const entries = GENRE_KEYS.map(g => [g, (Profile.affinity[g] || 1) * (w[g] || 1)]);
+  // Mostly exploit the learned favourite; sometimes explore a neighbour.
+  if (rng && rng() < 0.18) return pickWeighted(rng, entries);
+  entries.sort((a, b) => b[1] - a[1]);
+  return entries[0][0];
+}
+function profileSeed(base){
+  // The weekly theme is seeded by the week + the shape of the profile,
+  // so it evolves as the user teaches the composer.
+  const wk = weekKey();
+  const shape = GENRE_KEYS.map(g => (Profile.affinity[g] || 1).toFixed(2)).join(",");
+  return hashStr("theme|" + wk + "|" + shape + "|" + base);
+}
+
+/* --- Question bank ---
+   Each answer nudges the profile. Sections map to the preference
+   toggles in the UI. `repeatOf` questions re-ask an earlier topic in
+   different words; agreeing answers count toward consistency.       */
+const QUESTIONS = [
+  { id: "sit_morning", section: "day", q: "Your mornings usually feel like…",
+    choices: [
+      { t: "Slow and quiet", fx: p => { p.sitGenre.rest.ambient += 0.3; p.sitGenre.focus.ambient += 0.1; } },
+      { t: "Get up and go", fx: p => { p.sitGenre.movement.electronic += 0.3; p.tempoBias.movement = (p.tempoBias.movement || 1) * 1.03; } },
+      { t: "Straight into work", fx: p => { p.sitGenre.focus.lofi += 0.25; p.sitGenre.focus.ambient += 0.15; } },
+      { t: "Every day is different", fx: p => { p.densityMul = clamp(p.densityMul + 0.05, 0.6, 1.5); } } ] },
+  { id: "focus_sound", section: "situation", q: "When you're focusing, the best background is…",
+    choices: [
+      { t: "Barely there — soft pads", fx: p => { p.sitGenre.focus.ambient += 0.4; } },
+      { t: "A gentle groove", fx: p => { p.sitGenre.focus.lofi += 0.4; } },
+      { t: "Steady and driving", fx: p => { p.sitGenre.focus.electronic += 0.35; } },
+      { t: "Warm and human", fx: p => { p.sitGenre.focus.folk += 0.35; } } ] },
+  { id: "rest_sound", section: "situation", q: "Winding down at the end of the day sounds like…",
+    choices: [
+      { t: "Slow ambient drift", fx: p => { p.sitGenre.rest.ambient += 0.4; p.sitGenre.evening.ambient += 0.3; } },
+      { t: "Something cinematic and big", fx: p => { p.sitGenre.evening.cinematic += 0.4; } },
+      { t: "Soft piano / strings", fx: p => { p.sitGenre.rest.orchestral += 0.35; p.sitGenre.evening.orchestral += 0.25; } },
+      { t: "Dusty lo-fi", fx: p => { p.sitGenre.evening.lofi += 0.4; } } ] },
+  { id: "move_sound", section: "situation", q: "On the move — walking, driving, riding — you want…",
+    choices: [
+      { t: "A pulse that keeps pace", fx: p => { p.sitGenre.movement.electronic += 0.4; p.sitGenre.travel.electronic += 0.3; } },
+      { t: "Big open-road energy", fx: p => { p.sitGenre.travel.cinematic += 0.35; p.sitGenre.movement.folk += 0.2; } },
+      { t: "Easy acoustic roll", fx: p => { p.sitGenre.movement.folk += 0.4; p.sitGenre.travel.folk += 0.3; } },
+      { t: "Calm, actually", fx: p => { p.sitGenre.movement.ambient += 0.3; p.sitGenre.travel.ambient += 0.3; } } ] },
+  { id: "style_pick", section: "style", q: "Pick the sound world you'd live in:",
+    choices: [
+      { t: "Open space and air (Ambient)", fx: p => { p.affinity.ambient += 0.45; } },
+      { t: "Film-score drama (Cinematic)", fx: p => { p.affinity.cinematic += 0.45; } },
+      { t: "Warm tape and vinyl (Lo-Fi)", fx: p => { p.affinity.lofi += 0.45; } },
+      { t: "Clean electronic energy (Pulse)", fx: p => { p.affinity.electronic += 0.45; } },
+      { t: "Wood, strings, hands (Folk)", fx: p => { p.affinity.folk += 0.45; } },
+      { t: "A small orchestra (Orchestral)", fx: p => { p.affinity.orchestral += 0.45; } } ] },
+  { id: "tempo_general", section: "tempo", q: "Overall, your soundtrack's pace should be…",
+    choices: [
+      { t: "Slower than most", fx: p => { for (const s of SITUATION_KEYS) p.tempoBias[s] = (p.tempoBias[s] || 1) * 0.94; } },
+      { t: "Right in the middle", fx: p => {} },
+      { t: "Brisk — keep me moving", fx: p => { for (const s of SITUATION_KEYS) p.tempoBias[s] = (p.tempoBias[s] || 1) * 1.06; } } ] },
+  { id: "density", section: "sound", q: "How busy should the music be?",
+    choices: [
+      { t: "Sparse — lots of space", fx: p => { p.densityMul = clamp(p.densityMul - 0.18, 0.5, 1.6); } },
+      { t: "Balanced", fx: p => {} },
+      { t: "Full and layered", fx: p => { p.densityMul = clamp(p.densityMul + 0.18, 0.5, 1.6); } } ] },
+  { id: "brightness", section: "sound", q: "The tone of it — brighter or darker?",
+    choices: [
+      { t: "Darker, moodier", fx: p => { p.brightAdd = clamp(p.brightAdd - 0.12, -0.4, 0.4); } },
+      { t: "In between", fx: p => {} },
+      { t: "Brighter, lighter", fx: p => { p.brightAdd = clamp(p.brightAdd + 0.12, -0.4, 0.4); } } ] },
+  { id: "evening_time", section: "day", q: "Your evening usually starts around…",
+    choices: [
+      { t: "Before 6 pm", fx: p => { p.sitGenre.evening.ambient += 0.15; } },
+      { t: "6 – 9 pm", fx: p => {} },
+      { t: "After 9 pm — I'm a night owl", fx: p => { p.sitGenre.evening.lofi += 0.2; p.sitGenre.rest.lofi += 0.15; } } ] },
+  { id: "travel_kind", section: "day", q: "Travel for you mostly means…",
+    choices: [
+      { t: "Driving", fx: p => { p.sitGenre.travel.folk += 0.2; p.sitGenre.travel.cinematic += 0.15; } },
+      { t: "Transit / passenger", fx: p => { p.sitGenre.travel.ambient += 0.25; } },
+      { t: "Walking / cycling", fx: p => { p.sitGenre.travel.electronic += 0.2; p.sitGenre.movement.electronic += 0.15; } },
+      { t: "I rarely travel", fx: p => { p.sitGenre.travel.orchestral += 0.1; } } ] },
+  { id: "check_focus", section: "situation", repeatOf: "focus_sound", q: "Quick check — deep work, which of these still fits best?",
+    choices: [
+      { t: "Soft and minimal", fx: p => { p.sitGenre.focus.ambient += 0.25; }, match: 0 },
+      { t: "A groove underneath", fx: p => { p.sitGenre.focus.lofi += 0.25; }, match: 1 },
+      { t: "Driving and steady", fx: p => { p.sitGenre.focus.electronic += 0.2; }, match: 2 },
+      { t: "Warm and acoustic", fx: p => { p.sitGenre.focus.folk += 0.2; }, match: 3 } ] },
+  { id: "check_style", section: "style", repeatOf: "style_pick", q: "Still true? Your favourite sound world today:",
+    choices: [
+      { t: "Ambient", fx: p => { p.affinity.ambient += 0.25; }, match: 0 },
+      { t: "Cinematic", fx: p => { p.affinity.cinematic += 0.25; }, match: 1 },
+      { t: "Lo-Fi", fx: p => { p.affinity.lofi += 0.25; }, match: 2 },
+      { t: "Electronic Pulse", fx: p => { p.affinity.electronic += 0.25; }, match: 3 },
+      { t: "Folk", fx: p => { p.affinity.folk += 0.25; }, match: 4 },
+      { t: "Orchestral", fx: p => { p.affinity.orchestral += 0.25; }, match: 5 } ] }
+];
+function fineTuneQuestion(genreKey){
+  const g = GENRES[genreKey];
+  return { id: "finetune_" + genreKey, section: "style", fineTune: genreKey,
+    q: "The " + g.label + " pieces keep getting rescored. What should change?",
+    choices: [
+      { t: "Slower", fx: p => { for (const s of SITUATION_KEYS) p.tempoBias[s] = (p.tempoBias[s] || 1) * 0.95; } },
+      { t: "Faster", fx: p => { for (const s of SITUATION_KEYS) p.tempoBias[s] = (p.tempoBias[s] || 1) * 1.05; } },
+      { t: "Less busy", fx: p => { p.densityMul = clamp(p.densityMul - 0.12, 0.5, 1.6); } },
+      { t: "Just use it less", fx: p => { p.affinity[genreKey] = clamp(p.affinity[genreKey] - 0.4, 0.2, 4); } } ] };
+}
+function withinAskHours(){
+  const now = new Date();
+  const hm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  return hm >= Prefs.askFrom && hm <= Prefs.askTo;
+}
+function nextQuestion(){
+  // Fine-tune for a drifting category takes priority, once a day.
+  const drift = driftCategory();
+  if (drift && Training.lastFineTuneDay !== dayKey()) return fineTuneQuestion(drift);
+  const enabled = QUESTIONS.filter(q => Prefs.sections[q.section]);
+  if (!enabled.length) return null;
+  const answeredIds = new Set(Training.history.map(h => h.q));
+  const fresh = enabled.filter(q => !answeredIds.has(q.id));
+  const pool = fresh.length ? fresh : enabled;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function answerQuestion(q, choiceIdx){
+  const choice = q.choices[choiceIdx];
+  if (!choice) return;
+  choice.fx(Profile);
+  // Consistency bookkeeping for re-asked topics.
+  if (q.repeatOf){
+    const orig = Training.history.find(h => h.q === q.repeatOf);
+    if (orig && choice.match === orig.choice) Training.consistent++;
+  }
+  if (q.fineTune){
+    Profile.genreRescores[q.fineTune] = 0;
+    Training.lastFineTuneDay = dayKey();
+  }
+  Training.answers++;
+  Training.askedByDay[dayKey()] = (Training.askedByDay[dayKey()] || 0) + 1;
+  Training.askedByWeek[weekKey()] = (Training.askedByWeek[weekKey()] || 0) + 1;
+  Training.history.push({ q: q.id, section: q.section, choice: choiceIdx, day: dayKey() });
+  saveProfile(); saveTraining();
+}
+
+/* ---------- 7. Sensors ----------
+   OFF by default, one switch each, readings used live in this page
+   only. A sensor the browser doesn't expose is shown as unavailable —
+   never simulated, never faked. Geolocation is deliberately NOT in v1:
+   time-of-day + light already cover the day/night context it would add,
+   and raw location is more than this product needs (see BUILD-NOTE).  */
+const Sensors = {
+  state: {
+    time:  { on: false, available: true,  value: null },
+    motion:{ on: false, available: typeof window !== "undefined" && "DeviceMotionEvent" in window, value: null },
+    light: { on: false, available: typeof window !== "undefined" && "AmbientLightSensor" in window, value: null }
+  },
+  timers: {}, lightSensor: null, motionMag: 0, motionVar: 0, _motionHist: [],
+  defs: [
+    { key: "time", name: "Time of day",
+      desc: "The clock on this device. No permission needed — but still off until you switch it on. Used to tell morning focus from late-night rest." },
+    { key: "motion", name: "Device motion",
+      desc: "The accelerometer, read live in this page only. Tells stillness from walking from riding. On some phones the browser will ask your permission when you switch this on." },
+    { key: "light", name: "Ambient light",
+      desc: "The light sensor, where the browser exposes it. Tells bright daylight from a dark room. Many browsers don't expose this sensor at all — if yours doesn't, it will say so." }
+  ],
+  async enable(key){
+    const s = this.state[key];
+    if (!s.available) return false;
+    if (key === "motion"){
+      try {
+        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function"){
+          const res = await DeviceMotionEvent.requestPermission();
+          if (res !== "granted") return false;
+        }
+      } catch (e){ return false; }
+      window.addEventListener("devicemotion", this._onMotion);
+    }
+    if (key === "light"){
+      try {
+        this.lightSensor = new AmbientLightSensor({ frequency: 1 });
+        this.lightSensor.addEventListener("reading", () => {
+          this.state.light.value = this.lightSensor.illuminance;
+        });
+        this.lightSensor.addEventListener("error", () => { this.state.light.available = false; this.disable("light"); refreshSensorsUI(); });
+        this.lightSensor.start();
+      } catch (e){ this.state.light.available = false; return false; }
+    }
+    if (key === "time"){
+      const update = () => { this.state.time.value = new Date(); };
+      update();
+      this.timers.time = setInterval(update, 20000);
+    }
+    s.on = true; return true;
+  },
+  disable(key){
+    const s = this.state[key];
+    if (key === "motion") window.removeEventListener("devicemotion", this._onMotion);
+    if (key === "light" && this.lightSensor){ try { this.lightSensor.stop(); } catch (e){} this.lightSensor = null; }
+    if (key === "time" && this.timers.time){ clearInterval(this.timers.time); delete this.timers.time; }
+    s.on = false; s.value = null;
+  },
+  _onMotion: null, // bound below (needs `this` of Sensors)
+  /* Situation inference from whatever is switched on. Returns
+     { situation, why } or null when nothing is on. */
+  infer(){
+    const on = Object.keys(this.state).filter(k => this.state[k].on);
+    if (!on.length) return null;
+    const scores = { rest: 0, focus: 0, movement: 0, travel: 0, evening: 0 };
+    const why = [];
+    if (this.state.time.on && this.state.time.value){
+      const h = this.state.time.value.getHours();
+      if (h >= 5 && h < 9){ scores.focus += 1; scores.movement += 0.5; why.push("morning"); }
+      else if (h >= 9 && h < 17){ scores.focus += 1.5; why.push("daytime"); }
+      else if (h >= 17 && h < 21){ scores.evening += 1; scores.travel += 0.5; why.push("evening hours"); }
+      else { scores.rest += 1.5; scores.evening += 0.5; why.push("night hours"); }
+    }
+    if (this.state.motion.on){
+      const v = this.motionVar;
+      if (v < 0.02){ scores.rest += 1; scores.focus += 1; why.push("device still"); }
+      else if (v < 0.35){ scores.movement += 1.5; why.push("steady motion — walking pace"); }
+      else { scores.travel += 1.5; scores.movement += 0.5; why.push("strong varied motion — riding or driving"); }
+    }
+    if (this.state.light.on && this.state.light.value != null){
+      const lux = this.state.light.value;
+      if (lux < 8){ scores.rest += 1; scores.evening += 1; why.push("dark around you"); }
+      else if (lux > 250){ scores.movement += 0.5; scores.focus += 0.5; why.push("bright light"); }
+    }
+    let best = "focus", bestScore = -1;
+    for (const k of SITUATION_KEYS) if (scores[k] > bestScore){ bestScore = scores[k]; best = k; }
+    return { situation: best, why: why.join(" · ") || "not enough signal yet" };
+  }
+};
+Sensors._onMotion = function(e){
+  const a = e.accelerationIncludingGravity;
+  if (!a || a.x == null) return;
+  const mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+  const S = Sensors;
+  S._motionHist.push(mag);
+  if (S._motionHist.length > 90) S._motionHist.shift();
+  const mean = S._motionHist.reduce((x, y) => x + y, 0) / S._motionHist.length;
+  S.motionVar = S._motionHist.reduce((x, y) => x + Math.abs(y - mean), 0) / S._motionHist.length;
+  S.motionMag = mag;
+  S.state.motion.value = { mag, var: S.motionVar };
+};
+
+/* ---------- 8. UI wiring ---------- */
+const $ = id => document.getElementById(id);
+const els = {};
+["liveStatus","btnLive","selSituation","selGenre","rngVolume","btnDuck","numBufferMin",
+ "selClipLen","btnClip","clipHint","btnCompose","btnPlayTheme","btnSaveTheme","btnRescore",
+ "themeStatus","sensorGrid","sensorSuggest","chkSteer","trainStage","coherenceFill",
+ "coherenceText","qLeft","qArea","btnAskNow","prefFrom","prefTo","affinityList",
+ "btnErase","eraseNote"].forEach(id => els[id] = $(id));
+
+let duckOn = false;
+let currentTheme = null;      // {score, genre, situation, blob, saved}
+let liveGenreNow = null;
+
+function effectiveVolume(){
+  const base = Number(els.rngVolume.value) / 100;
+  return base * (duckOn ? 0.35 : 1);
+}
+function currentGenOpts(){
+  const sit = els.selSituation.value;
+  const gsel = els.selGenre.value;
+  const rng = mulberry32((Date.now() & 0xffffff) >>> 0);
+  const genre = gsel === "auto" ? bestGenreFor(sit, rng) : gsel;
+  return { genre, situation: sit, seed: (Math.random() * 0x7fffffff) >>> 0,
+    tempoBias: Profile.tempoBias[sit] || 1, densityMul: Profile.densityMul, brightAdd: Profile.brightAdd };
+}
+function liveStatusText(){
+  const sit = SITUATIONS[els.selSituation.value].label;
+  const g = liveGenreNow ? GENRES[liveGenreNow].label : "—";
+  const auto = els.selGenre.value === "auto" ? " (learned for you)" : "";
+  els.liveStatus.innerHTML = "Playing — <b>" + sit + "</b> · " + g + auto +
+    ". Rolling buffer is recording on this device.";
+}
+
+/* --- Live controls --- */
+els.btnLive.addEventListener("click", async () => {
+  if (Engine.playing && Engine.mode === "live"){
+    Engine.stop(); liveGenreNow = null;
+    els.btnLive.textContent = "▶ Start live soundtrack";
+    els.liveStatus.textContent = "Stopped.";
+    els.btnClip.disabled = true;
+    return;
+  }
+  Engine.ensureCtx();
+  await Engine.ctx.resume();
+  const opts = currentGenOpts();
+  liveGenreNow = opts.genre;
+  Engine.startLive(opts);
+  Engine.setVolume(effectiveVolume());
+  els.btnLive.textContent = "■ Stop live soundtrack";
+  liveStatusText();
+  els.btnClip.disabled = false;
+  els.clipHint.textContent = "Recording — clips save as audio files on this device.";
+});
+function reAimIfLive(){
+  if (Engine.playing && Engine.mode === "live"){
+    const opts = currentGenOpts();
+    liveGenreNow = opts.genre;
+    Engine.reAim(opts);
+    liveStatusText();
+  }
+}
+els.selSituation.addEventListener("change", reAimIfLive);
+els.selGenre.addEventListener("change", reAimIfLive);
+els.rngVolume.addEventListener("input", () => Engine.setVolume(effectiveVolume()));
+els.btnDuck.addEventListener("click", () => {
+  duckOn = !duckOn;
+  els.btnDuck.setAttribute("aria-pressed", String(duckOn));
+  els.btnDuck.textContent = duckOn ? "Soundtrack mode: ON (ducked)" : "Soundtrack mode (duck under other media)";
+  Engine.setVolume(effectiveVolume());
+});
+els.numBufferMin.addEventListener("change", () => {
+  Engine.bufferMin = clamp(Number(els.numBufferMin.value) || 10, 2, 30);
+  els.numBufferMin.value = Engine.bufferMin;
+});
+els.btnClip.addEventListener("click", () => {
+  const minutes = Number(els.selClipLen.value);
+  const res = Engine.makeClip(minutes);
+  if (!res){
+    els.clipHint.textContent = "Nothing recorded yet — give it a few seconds.";
+    return;
+  }
+  const name = "the-me-clip-" + new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-") + "." + res.ext;
+  downloadBlob(res.blob, name);
+  signalSave("clip", liveGenreNow, els.selSituation.value);
+  els.clipHint.textContent = "Saved " + Math.round(res.coveredSec) + "s of soundtrack. Keeping a clip teaches the composer — no questions asked.";
+  refreshTrainingUI(); refreshAffinity();
+});
+
+/* --- Theme song --- */
+function composeTheme(){
+  const sit = els.selSituation.value;
+  const opts = currentGenOpts();
+  const seed = profileSeed((Math.random() * 0xffffff) >>> 0);
+  const score = buildScore({ genre: opts.genre, situation: sit, seed,
+    tempoBias: opts.tempoBias, densityMul: Profile.densityMul, brightAdd: Profile.brightAdd,
+    sections: THEME_FORM });
+  currentTheme = { score, genre: opts.genre, situation: sit, blob: null, saved: false };
+  const mins = (score.totalBeats * 60 / score.tempo / 60).toFixed(1);
+  els.themeStatus.innerHTML = "Composed — <b>" + GENRES[opts.genre].label + "</b> for " +
+    SITUATIONS[sit].label + ", " + score.tempo.toFixed(0) + " bpm in " + score.scaleName +
+    ", about " + mins + " minutes. Play it, save it if it's you, rescore if it isn't.";
+  els.btnPlayTheme.disabled = false;
+  els.btnSaveTheme.disabled = false;
+  els.btnRescore.disabled = false;
+  els.btnPlayTheme.textContent = "▶ Play";
+}
+els.btnCompose.addEventListener("click", composeTheme);
+els.btnPlayTheme.addEventListener("click", async () => {
+  if (!currentTheme) return;
+  if (Engine.playing && Engine.mode === "theme"){
+    Engine.stop();
+    els.btnPlayTheme.textContent = "▶ Play";
+    els.btnLive.textContent = "▶ Start live soundtrack";
+    return;
+  }
+  Engine.ensureCtx();
+  await Engine.ctx.resume();
+  Engine.startScore(currentTheme.score, () => {
+    els.btnPlayTheme.textContent = "▶ Play";
+    els.themeStatus.innerHTML += " <i>Finished.</i>";
+  });
+  Engine.setVolume(effectiveVolume());
+  els.btnPlayTheme.textContent = "■ Stop";
+  els.btnLive.textContent = "▶ Start live soundtrack";
+  els.btnClip.disabled = true;
+});
+els.btnSaveTheme.addEventListener("click", async () => {
+  if (!currentTheme) return;
+  els.btnSaveTheme.disabled = true;
+  els.themeStatus.innerHTML = "Rendering your theme song to a WAV file…";
+  try {
+    if (!currentTheme.blob) currentTheme.blob = await renderScoreToWav(currentTheme.score);
+    downloadBlob(currentTheme.blob, "the-me-theme-" + weekKey() + ".wav");
+    if (!currentTheme.saved){
+      currentTheme.saved = true;
+      signalSave("theme", currentTheme.genre, currentTheme.situation);
+    }
+    els.themeStatus.innerHTML = "Saved to this device. Keeping it tells the composer <b>this is me</b> — it learns from that, silently.";
+    refreshTrainingUI(); refreshAffinity();
+  } catch (e){
+    els.themeStatus.textContent = "Rendering failed in this browser — the theme can still be played. (" + e.message + ")";
+  }
+  els.btnSaveTheme.disabled = false;
+});
+els.btnRescore.addEventListener("click", () => {
+  if (!currentTheme) return;
+  signalRescore(currentTheme.genre, currentTheme.situation);
+  if (Engine.playing && Engine.mode === "theme") Engine.stop();
+  composeTheme();
+  els.themeStatus.innerHTML += " <i>Rescored — that correction teaches it too.</i>";
+  refreshTrainingUI(); refreshAffinity();
+});
+
+/* --- Sensors UI --- */
+function refreshSensorsUI(){
+  els.sensorGrid.innerHTML = "";
+  for (const def of Sensors.defs){
+    const s = Sensors.state[def.key];
+    const row = document.createElement("div"); row.className = "sensor";
+    const pill = !s.available ? '<span class="pill na">Not available in this browser</span>'
+      : s.on ? '<span class="pill on">On</span>' : '<span class="pill off">Off</span>';
+    row.innerHTML = '<div><div class="name">' + def.name + " " + pill + '</div>' +
+      '<div class="desc">' + def.desc + '</div><div class="readout" id="readout-' + def.key + '"></div></div>';
+    const sw = document.createElement("label"); sw.className = "switch";
+    const inp = document.createElement("input"); inp.type = "checkbox";
+    inp.checked = s.on; inp.disabled = !s.available;
+    inp.setAttribute("aria-label", "Toggle " + def.name);
+    const track = document.createElement("span"); track.className = "track";
+    sw.appendChild(inp); sw.appendChild(track);
+    inp.addEventListener("change", async () => {
+      if (inp.checked){
+        const ok = await Sensors.enable(def.key);
+        if (!ok){ inp.checked = false; if (!Sensors.state[def.key].available) refreshSensorsUI(); }
+      } else Sensors.disable(def.key);
+      refreshSensorsUI();
+    });
+    row.appendChild(sw);
+    els.sensorGrid.appendChild(row);
+  }
+}
+function refreshSensorReadouts(){
+  const t = Sensors.state.time, m = Sensors.state.motion, l = Sensors.state.light;
+  const rt = $("readout-time"), rm = $("readout-motion"), rl = $("readout-light");
+  if (rt && t.on && t.value) rt.textContent = "Now: " + t.value.toLocaleTimeString();
+  if (rm && m.on && m.value) rm.textContent = "Motion level: " + m.value.var.toFixed(2) + (m.value.var < 0.02 ? " (still)" : m.value.var < 0.35 ? " (walking pace)" : " (riding / driving)");
+  if (rl && l.on && l.value != null) rl.textContent = "Light: " + Math.round(l.value) + " lux";
+  const inf = Sensors.infer();
+  if (inf){
+    els.sensorSuggest.innerHTML = "Sensors suggest: <b>" + SITUATIONS[inf.situation].label + "</b> — " + inf.why + ".";
+    if (els.chkSteer.checked && els.selSituation.value !== inf.situation){
+      els.selSituation.value = inf.situation;
+      reAimIfLive();
+    }
+  } else {
+    els.sensorSuggest.textContent = "Sensors are off. Your situation is set by hand above.";
+  }
+}
+
+/* --- Training UI --- */
+let currentQ = null;
+function refreshTrainingUI(){
+  const st = trainStage();
+  const c = coherence();
+  els.trainStage.textContent = "Stage " + st.n + " of 3 — " + st.name;
+  els.coherenceFill.style.width = Math.round(c * 100) + "%";
+  els.coherenceText.textContent = Math.round(c * 100) + "% — built from " +
+    (Profile.saves + Profile.clips) + " saves, " + Profile.rescores + " rescoring corrections, " +
+    Training.answers + " answers.";
+  const left = questionsLeftToday();
+  els.qLeft.textContent = left > 0 ? left + " (stage budget)" : "none — you're done for now";
+  els.btnAskNow.disabled = left <= 0 && !driftCategory();
+}
+function showQuestion(q){
+  currentQ = q;
+  const card = document.createElement("div"); card.className = "qcard";
+  const p = document.createElement("p"); p.className = "q"; p.textContent = q.q;
+  card.appendChild(p);
+  const row = document.createElement("div"); row.className = "row";
+  q.choices.forEach((ch, i) => {
+    const b = document.createElement("button");
+    b.textContent = ch.t;
+    b.addEventListener("click", () => {
+      answerQuestion(q, i);
+      currentQ = null;
+      els.qArea.innerHTML = '<div class="qcard"><p class="q">Thank you — noted. That answer just taught the composer something.</p></div>';
+      setTimeout(() => { els.qArea.innerHTML = ""; }, 3500);
+      refreshTrainingUI(); refreshAffinity();
+    });
+    row.appendChild(b);
+  });
+  card.appendChild(row);
+  const why = document.createElement("div"); why.className = "why";
+  why.textContent = q.fineTune ? "Fine-tuning: one category has been missing the mark."
+    : "One of today's few questions. Answers stay on this device.";
+  card.appendChild(why);
+  els.qArea.innerHTML = "";
+  els.qArea.appendChild(card);
+}
+els.btnAskNow.addEventListener("click", () => {
+  const q = nextQuestion();
+  if (q) showQuestion(q);
+});
+/* Gentle auto-prompt: at most the stage budget, inside chosen hours. */
+setInterval(() => {
+  if (currentQ || document.hidden) return;
+  if (questionsLeftToday() <= 0 || !withinAskHours()) return;
+  if (Training.answers === 0 && !Engine.playing) return; // don't lead with a question on first paint
+  const q = nextQuestion();
+  if (q) showQuestion(q);
+}, 60000);
+
+/* --- Preferences wiring --- */
+els.prefFrom.value = Prefs.askFrom; els.prefTo.value = Prefs.askTo;
+els.prefFrom.addEventListener("change", () => { Prefs.askFrom = els.prefFrom.value || "08:00"; savePrefs(); });
+els.prefTo.addEventListener("change", () => { Prefs.askTo = els.prefTo.value || "21:00"; savePrefs(); });
+document.querySelectorAll("#prefSections input[data-sec]").forEach(cb => {
+  cb.checked = !!Prefs.sections[cb.dataset.sec];
+  cb.addEventListener("change", () => { Prefs.sections[cb.dataset.sec] = cb.checked; savePrefs(); });
+});
+
+/* --- Profile UI --- */
+function refreshAffinity(){
+  const wrap = els.affinityList;
+  wrap.innerHTML = "";
+  for (const g of GENRE_KEYS){
+    const v = Profile.affinity[g] || 1;
+    const pct = Math.round(clamp((v - 0.2) / 3.8, 0, 1) * 100);
+    const row = document.createElement("div"); row.className = "affbar";
+    row.innerHTML = "<span>" + GENRES[g].label + '</span><span class="bar"><div style="width:' + pct + '%"></div></span><span>' + v.toFixed(1) + "</span>";
+    wrap.appendChild(row);
+  }
+  const reach = document.createElement("p"); reach.className = "fineprint";
+  reach.textContent = "On Auto it reaches for: " + SITUATION_KEYS.map(s =>
+    SITUATIONS[s].label + " → " + GENRES[bestGenreFor(s, null)].label).join(" · ");
+  wrap.appendChild(reach);
+}
+els.btnErase.addEventListener("click", () => {
+  try {
+    localStorage.removeItem(LS_KEYS.profile);
+    localStorage.removeItem(LS_KEYS.train);
+    localStorage.removeItem(LS_KEYS.prefs);
+  } catch (e){ /* ignore */ }
+  Profile = defaultProfile(); Training = { answers: 0, consistent: 0, askedByDay: {}, askedByWeek: {}, history: [], lastFineTuneDay: "" };
+  Engine.stop();
+  els.btnLive.textContent = "▶ Start live soundtrack";
+  els.liveStatus.textContent = "Stopped.";
+  els.eraseNote.textContent = "Erased. Everything this page knew is gone — it starts fresh, here and only here.";
+  refreshTrainingUI(); refreshAffinity();
+});
+
+/* --- Init --- */
+refreshSensorsUI();
+refreshTrainingUI();
+refreshAffinity();
+setInterval(refreshSensorReadouts, 1000);
+</script>
+</body>
+</html>
